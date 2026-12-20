@@ -26064,10 +26064,92 @@
       "links": {},
       "address": "0x453D33eFf5DBb5B81c9a13AD0Ba46D74F1e6DD8e",
       "transactionHash": "0x7f698e4fec99215e3ebb8120137a2e522f61c81ca6d0bbdbf1d0f3750060d351"
+    },
+    "1797776196816": {
+      "events": {
+        "0xf5aabab57cdd7d0e77da8679aa7b11fbcd0b690cafe5eb948e7a31af3cdf1aa6": {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "proposalId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "string",
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "indexed": false,
+              "internalType": "string",
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "creator",
+              "type": "address"
+            }
+          ],
+          "name": "ProposalCreated",
+          "type": "event"
+        },
+        "0xb4cfecf70861b7b150d8337780d34fb4cbc2114b5fb1fe51a5c5fca1849f7274": {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "voter",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "proposalId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "newVoteCount",
+              "type": "uint256"
+            }
+          ],
+          "name": "VoteCast",
+          "type": "event"
+        },
+        "0x5aa6ab1fa5ac8c73882addfbb6cbfb5b5c211c50ff3f52dff713bff43b158b19": {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "closedBy",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "closedAt",
+              "type": "uint256"
+            }
+          ],
+          "name": "VotingClosed",
+          "type": "event"
+        }
+      },
+      "links": {},
+      "address": "0x9d9694Ae9f564B8150969a8171a0036764EB330e",
+      "transactionHash": "0xcdf18b539fc1ad71640838c2e73c7e18f5fd0cc605c7367051fd559ad37bd020"
     }
   },
   "schemaVersion": "3.4.16",
-  "updatedAt": "2026-12-12T02:20:04.897Z",
+  "updatedAt": "2026-12-20T14:18:20.722Z",
   "networkType": "ethereum",
   "devdoc": {
     "kind": "dev",
