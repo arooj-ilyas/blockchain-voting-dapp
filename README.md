@@ -2,28 +2,61 @@
 
 A full-stack Ethereum decentralized application (DApp) for creating, managing, and voting on governance proposals, built with **Solidity**, **Truffle**, **Ganache**, **Web3.js**, and **React**.
 
-## Seed Attribution & Project Scope
+## Seed Attribution & Modifications
 
-- **Baseline Seed:** Adapted from standard Solidity ballot/proposal voting patterns (fixed initial proposals, single vote per address, and basic Truffle/Web3 wiring).
-- **Major Modifications (6):**
-  1. **Dynamic Proposal Creation (`createProposal`):** Added on-chain proposal creation after deployment with non-empty input validation.
-  2. **Voting Deadline & Poll State Control:** Added an admin-controlled `closeVoting()` function, deployment-configurable `votingDeadline`, and `whenVotingActive` enforcement on state-changing calls.
-  3. **Ganache Account Switcher & Standings Indicator:** Added a front-end account selector to test multi-voter flows and dynamic leader/tie/winner computation.
-  4. **Solidity Events & On-Chain Activity Feed:** Emitted `ProposalCreated`, `VoteCast`, and `VotingClosed` events and rendered a real-time block-indexed audit log in React.
-  5. **Proposal Descriptions & Quorum Threshold:** Extended `Proposal` structs with descriptions and enforced a deployment-configured `quorumVotes` participation threshold (`totalVotesCast` / `quorumReached`).
-  6. **Friendly Revert & Error Decoding:** Implemented front-end revert parsing to surface clear, human-readable messages for on-chain `require` failures.
+- **Baseline Seed:** Adapted from standard Solidity ballot/proposal patterns (initial proposal array, one-vote-per-address tracking, and Truffle/Web3 wiring).
+- **Modification 1 — Dynamic Proposal Creation:** Added `createProposal(string _name, string _description)` with non-empty validation on-chain.
+- **Modification 2 — Voting Deadline & Poll State Control:** Added `admin`, `votingDeadline`, `votingOpen`, `whenVotingActive`, and `closeVoting()`.
+- **Modification 3 — Account Switcher & Standings Indicator:** Added a Ganache account dropdown in React along with leader, tie, and winner calculation.
+- **Modification 4 — Solidity Events & Activity Log:** Emitted `ProposalCreated`, `VoteCast`, and `VotingClosed` events and rendered a block-indexed audit feed via `getPastEvents`.
+- **Modification 5 — Proposal Descriptions & Quorum Threshold:** Added proposal descriptions and enforced a deployment-configured `quorumVotes` threshold (`totalVotesCast`, `quorumReached`).
+- **Modification 6 — Friendly Revert Decoding:** Added client-side error parsing to surface clear, readable alerts for on-chain `require` reverts.
 
 ## Project Structure
 
-- `contracts/SimpleVoting.sol` — Core governance smart contract
-- `migrations/2_deploy_voting.js` — Truffle deployment script with initial proposals, duration, and quorum
-- `client/` — React front-end connected to local Ganache (`http://127.0.0.1:8545`) via Web3.js
-- `versions.md` & `.nvmrc` — Locked runtime and toolchain versions
+```text
+blockchain-voting-dapp/
+├── contracts/
+│   └── SimpleVoting.sol
+├── migrations/
+│   └── 2_deploy_voting.js
+├── client/
+│   └── src/
+│       ├── App.js
+│       └── SimpleVoting.json
+├── .nvmrc
+├── versions.md
+└── README.md
+```
 
-## How to Run Locally
+## Toolchain & Versions
 
-1. **Select Node 18 and start local Ganache (Terminal 1):**
+Locked to the versions documented in `versions.md` (Solidity `v0.8.21`, Truffle `v5.11.5`, Ganache `v7.9.2`, Web3.js `v1.10.0`, Node.js `v18.20.8`, npm `10.8.2`)[cite: 3].
+
+## Setup & Local Execution
+
+1. **Start Ganache (Terminal 1):**
+
    ```bash
    nvm use
    ganache
    ```
+
+2. **Compile, migrate, and sync the contract artifact (Terminal 2):**
+
+   ```bash
+   nvm use
+   truffle compile
+   truffle migrate --reset
+   cp build/contracts/SimpleVoting.json client/src/SimpleVoting.json
+   ```
+
+3. **Run the React front-end:**
+
+   ```bash
+   cd client
+   npm install
+   npm start
+   ```
+
+   Open `http://localhost:3000` in your browser.
